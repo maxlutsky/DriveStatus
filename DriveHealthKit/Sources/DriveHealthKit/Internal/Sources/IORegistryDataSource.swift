@@ -78,6 +78,7 @@ extension IORegistryDataSource {
             bsdName: IOKitSupport.string("BSD Name", of: media),
             capacityBytes: IOKitSupport.integer("Size", of: media),
             connection: connection,
+            medium: DriveMedium(rawDescription: deviceCharacteristics?["Medium Type"] as? String),
             isInternal: location?.caseInsensitiveCompare("External") != .orderedSame
         )
 

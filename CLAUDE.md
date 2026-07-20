@@ -41,8 +41,16 @@ level — register it in `DriveHealthService` instead.
 ## Data sources
 
 Four interchangeable sources implement the same internal protocol. `DriveDataSourceKind.automatic`
-falls back in the order below. The debug source picker (Settings) exists to compare them during
-development and is expected to be removed once one source proves sufficient.
+consults **every** available source and merges the results, deduplicating by serial number and then
+BSD name, keeping whichever reading knows the endurance and filling its gaps from the others.
+
+It must not stop at the first source that returns something. The mechanisms see *different
+hardware*: the NVMe path matches only drives advertising `NVMe SMART Capable`, which on most Macs is
+the internal SSD alone. Stopping there hid every external drive on the machine — the fallback chain
+answered "which source works here" when the question is "which drives exist".
+
+The debug source picker (Settings) exists to compare sources during development and is expected to
+be removed once one proves sufficient.
 
 | Source | Mechanism | Lifetime data | Notes |
 | --- | --- | --- | --- |

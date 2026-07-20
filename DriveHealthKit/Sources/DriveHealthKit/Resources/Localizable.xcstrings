@@ -122,6 +122,17 @@
         }
       }
     },
+    "Hard Disk" : {
+      "comment" : "Storage medium, a spinning disk",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard Disk"
+          }
+        }
+      }
+    },
     "Healthy" : {
       "comment" : "Drive health status",
       "localizations" : {
@@ -298,6 +309,17 @@
         }
       }
     },
+    "Solid State" : {
+      "comment" : "Storage medium",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solid State"
+          }
+        }
+      }
+    },
     "Temperature" : {
       "comment" : "Drive metric name",
       "localizations" : {
@@ -354,7 +376,7 @@
       }
     },
     "Unknown" : {
-      "comment" : "Drive bus name when unrecognised\nDrive health status",
+      "comment" : "Drive bus name when unrecognised\nDrive health status\nStorage medium that was not reported",
       "localizations" : {
         "en" : {
           "stringUnit" : {

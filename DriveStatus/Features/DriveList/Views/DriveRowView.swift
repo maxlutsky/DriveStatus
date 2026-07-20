@@ -50,6 +50,9 @@ struct DriveRowView: View {
         [
             drive.identity.formattedCapacity,
             drive.identity.connection.displayName,
+            // Omitted when unreported, which is common behind a USB bridge —
+            // showing "Unknown" in every external row would be noise.
+            drive.identity.medium == .unknown ? nil : drive.identity.medium.displayName,
             DriveLocationText.of(drive.identity)
         ]
         .compactMap { $0 }

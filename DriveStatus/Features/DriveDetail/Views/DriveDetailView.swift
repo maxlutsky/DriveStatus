@@ -82,6 +82,7 @@ struct DriveDetailView: View {
                     LabeledContent("Capacity", value: capacity)
                 }
                 LabeledContent("Connection", value: drive.identity.connection.displayName)
+                LabeledContent("Medium", value: drive.identity.medium.displayName)
                 LabeledContent("Location", value: DriveLocationText.of(drive.identity))
                 if let bsdName = drive.identity.bsdName {
                     LabeledContent("Device", value: bsdName)

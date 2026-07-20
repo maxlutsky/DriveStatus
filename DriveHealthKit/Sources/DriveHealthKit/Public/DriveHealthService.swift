@@ -118,7 +118,15 @@ public actor DriveHealthService: DriveHealthProviding {
             return sortedWorstFirst(try await source.loadDrives())
         }
 
+        // Every source is consulted and the results combined, rather than
+        // stopping at the first that returns anything. The mechanisms see
+        // different hardware: the NVMe path only matches drives advertising
+        // `NVMe SMART Capable`, which on most Macs is the internal SSD alone,
+        // so stopping there hid every external drive on the machine.
+        var merged: [DriveHealth] = []
         var firstFailure: (any Error)?
+        var anySucceeded = false
+
         for candidate in automaticOrder {
             guard let source = sources.first(where: { $0.kind == candidate }),
                   await source.isAvailable()
@@ -126,14 +134,86 @@ public actor DriveHealthService: DriveHealthProviding {
 
             do {
                 let drives = try await source.loadDrives()
-                if !drives.isEmpty {
-                    return sortedWorstFirst(drives)
+                anySucceeded = true
+                for drive in drives {
+                    absorb(drive, into: &merged)
                 }
             } catch {
                 firstFailure = firstFailure ?? error
             }
         }
-        throw firstFailure ?? DriveHealthError.noSourceAvailable
+
+        guard anySucceeded || !merged.isEmpty else {
+            throw firstFailure ?? DriveHealthError.noSourceAvailable
+        }
+        return sortedWorstFirst(merged)
+    }
+
+    /// Adds a reading to the merged set, combining it with any existing entry
+    /// for the same physical drive.
+    private static func absorb(_ drive: DriveHealth, into merged: inout [DriveHealth]) {
+        guard let index = merged.firstIndex(where: { isSameDrive($0.identity, drive.identity) }) else {
+            merged.append(drive)
+            return
+        }
+        merged[index] = preferred(merged[index], drive)
+    }
+
+    /// Decides whether two readings describe the same physical drive.
+    ///
+    /// Sources derive identifiers differently — one may report a serial where
+    /// another only has a BSD name — so matching on ``DriveHealth/id`` alone
+    /// would list the same drive twice.
+    private static func isSameDrive(_ lhs: DriveIdentity, _ rhs: DriveIdentity) -> Bool {
+        if let left = lhs.serialNumber, let right = rhs.serialNumber {
+            return left == right
+        }
+        if let left = lhs.bsdName, let right = rhs.bsdName {
+            return left == right
+        }
+        return lhs.id == rhs.id
+    }
+
+    /// Keeps the more informative of two readings for the same drive.
+    ///
+    /// A source that reports endurance wins outright, since that is the app's
+    /// headline figure; otherwise the reading carrying more detail wins. Fields
+    /// the winner lacks are filled in from the loser, so a source that knows the
+    /// BSD name or capacity still contributes it.
+    private static func preferred(_ existing: DriveHealth, _ candidate: DriveHealth) -> DriveHealth {
+        let winner: DriveHealth
+        let other: DriveHealth
+        switch (existing.reportsLifetime, candidate.reportsLifetime) {
+        case (true, false):
+            (winner, other) = (existing, candidate)
+        case (false, true):
+            (winner, other) = (candidate, existing)
+        default:
+            (winner, other) = existing.metrics.count >= candidate.metrics.count
+                ? (existing, candidate)
+                : (candidate, existing)
+        }
+
+        return DriveHealth(
+            identity: DriveIdentity(
+                modelName: winner.identity.modelName,
+                serialNumber: winner.identity.serialNumber ?? other.identity.serialNumber,
+                firmwareRevision: winner.identity.firmwareRevision ?? other.identity.firmwareRevision,
+                bsdName: winner.identity.bsdName ?? other.identity.bsdName,
+                capacityBytes: winner.identity.capacityBytes ?? other.identity.capacityBytes,
+                connection: winner.identity.connection == .unknown
+                    ? other.identity.connection
+                    : winner.identity.connection,
+                medium: winner.identity.medium == .unknown
+                    ? other.identity.medium
+                    : winner.identity.medium,
+                isInternal: winner.identity.isInternal
+            ),
+            lifetime: winner.lifetime,
+            status: winner.status,
+            metrics: winner.metrics,
+            providedBy: winner.providedBy
+        )
     }
 
     /// Orders drives so the ones needing attention appear first: worst status,

@@ -111,6 +111,7 @@ extension SimulatedDataSource {
                 bsdName: bsdName,
                 capacityBytes: capacityBytes,
                 connection: connection,
+                medium: .solidState,
                 isInternal: isInternal
             ),
             lifetime: lifetime,

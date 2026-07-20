@@ -19,6 +19,11 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
 
     public let capacityBytes: Int64?
     public let connection: DriveConnection
+
+    /// The storage medium, which is frequently ``DriveMedium/unknown`` for
+    /// drives behind a USB bridge.
+    public let medium: DriveMedium
+
     public let isInternal: Bool
 
     /// Creates a drive identity.
@@ -40,6 +45,7 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
     ///   - bsdName: BSD device name such as `disk0`, or `nil` when the drive exposes none.
     ///   - capacityBytes: Total capacity in bytes, or `nil` when unavailable.
     ///   - connection: The bus the drive is attached through.
+    ///   - medium: The storage medium, when the drive reports one.
     ///   - isInternal: Whether the drive is built into the machine rather than external.
     public init(
         modelName: String,
@@ -48,6 +54,7 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
         bsdName: String? = nil,
         capacityBytes: Int64? = nil,
         connection: DriveConnection = .unknown,
+        medium: DriveMedium = .unknown,
         isInternal: Bool = true
     ) {
         func normalized(_ value: String?) -> String? {
@@ -63,6 +70,7 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
         self.bsdName = normalized(bsdName)
         self.capacityBytes = capacityBytes
         self.connection = connection
+        self.medium = medium
         self.isInternal = isInternal
         self.id = self.serialNumber ?? self.bsdName ?? self.modelName
     }

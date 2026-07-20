@@ -98,6 +98,7 @@ extension SMARTCTLDataSource {
             bsdName: bsdName(from: output.device?.name ?? deviceName),
             capacityBytes: output.userCapacity?.bytes,
             connection: connection,
+            medium: DriveMedium(rotationRate: output.rotationRate),
             isInternal: connection != .usb && connection != .thunderbolt
         )
 

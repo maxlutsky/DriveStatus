@@ -24,9 +24,11 @@ No root, no helper tool, no kernel extension, and no third-party dependencies.
 
 ## How it reads your drives
 
-Four interchangeable mechanisms sit behind one interface. `Automatic` tries the real
-ones in order and uses the first that works; a debug picker in Settings (`⌘,`) forces
-a specific one so they can be compared against the same hardware.
+Four interchangeable mechanisms sit behind one interface. `Automatic` consults every
+available one and merges what they find, because they see different hardware — the
+NVMe path only matches drives advertising SMART capability, which is usually just the
+internal SSD. A debug picker in Settings (`⌘,`) forces a specific mechanism so they can
+be compared against the same drives.
 
 | Source | How it works | Reports lifetime? |
 | --- | --- | --- |

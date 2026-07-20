@@ -155,6 +155,17 @@
         }
       }
     },
+    "Medium" : {
+      "comment" : "Drive specification label for solid state or hard disk",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
+          }
+        }
+      }
+    },
     "Location" : {
       "comment" : "Drive specification label for internal or external",
       "localizations" : {

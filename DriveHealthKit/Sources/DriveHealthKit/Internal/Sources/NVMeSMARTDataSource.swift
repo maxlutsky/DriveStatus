@@ -183,6 +183,8 @@ extension NVMeSMARTDataSource {
             bsdName: media.flatMap { IOKitSupport.string("BSD Name", of: $0) },
             capacityBytes: media.flatMap { IOKitSupport.integer("Size", of: $0) },
             connection: DriveConnection(rawDescription: interconnect),
+            // Anything answering the NVMe SMART interface is flash.
+            medium: .solidState,
             isInternal: location?.caseInsensitiveCompare("External") != .orderedSame
         )
     }
