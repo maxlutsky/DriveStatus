@@ -1,0 +1,124 @@
+//
+//  DriveMetric.swift
+//  DriveHealthKit
+//
+//  Created by Max Lutsky.
+//
+
+import Foundation
+
+/// A single secondary reading from a drive, beyond its headline lifetime.
+///
+/// Metrics are carried as an open-ended list rather than fixed properties so a
+/// data source can report whatever it happens to know without every model
+/// gaining an optional field.
+public struct DriveMetric: Sendable, Hashable, Identifiable {
+
+    /// The kinds of reading a drive can report.
+    public enum Kind: String, Sendable, Hashable, CaseIterable, Identifiable {
+        case temperature
+        case powerOnHours
+        case powerCycles
+        case unsafeShutdowns
+        case dataRead
+        case dataWritten
+        case mediaErrors
+        case errorLogEntries
+        case availableSpare
+
+        public var id: String { rawValue }
+
+        /// Label suitable for display in the interface.
+        public var title: String {
+            switch self {
+            case .temperature: "Temperature"
+            case .powerOnHours: "Power-On Time"
+            case .powerCycles: "Power Cycles"
+            case .unsafeShutdowns: "Unsafe Shutdowns"
+            case .dataRead: "Data Read"
+            case .dataWritten: "Data Written"
+            case .mediaErrors: "Media Errors"
+            case .errorLogEntries: "Error Log Entries"
+            case .availableSpare: "Available Spare"
+            }
+        }
+
+        /// SF Symbol name representing the metric.
+        public var symbolName: String {
+            switch self {
+            case .temperature: "thermometer.medium"
+            case .powerOnHours: "clock"
+            case .powerCycles: "power"
+            case .unsafeShutdowns: "bolt.trianglebadge.exclamationmark"
+            case .dataRead: "arrow.down.circle"
+            case .dataWritten: "arrow.up.circle"
+            case .mediaErrors: "exclamationmark.triangle"
+            case .errorLogEntries: "list.bullet.rectangle"
+            case .availableSpare: "shippingbox"
+            }
+        }
+
+        /// Whether a non-zero reading of this kind indicates a problem.
+        public var isFaultCounter: Bool {
+            switch self {
+            case .mediaErrors, .errorLogEntries: true
+            default: false
+            }
+        }
+    }
+
+    public let kind: Kind
+    public let value: DriveMetricValue
+
+    public var id: Kind { kind }
+
+    public init(kind: Kind, value: DriveMetricValue) {
+        self.kind = kind
+        self.value = value
+    }
+
+    /// Label suitable for display in the interface.
+    public var title: String { kind.title }
+
+    /// The reading rendered for display, such as `35 °C` or `116 TB`.
+    public var formattedValue: String { value.formatted }
+
+    /// Whether this reading should be highlighted as a problem.
+    public var indicatesFault: Bool {
+        guard kind.isFaultCounter else { return false }
+        if case .count(let count) = value { return count > 0 }
+        return false
+    }
+}
+
+/// A drive reading together with the unit it is measured in.
+public enum DriveMetricValue: Sendable, Hashable {
+    case count(UInt64)
+    case bytes(UInt64)
+    case hours(UInt64)
+    case celsius(Double)
+    case percentage(Int)
+
+    /// The value rendered for display, including its unit.
+    public var formatted: String {
+        switch self {
+        case .count(let count):
+            count.formatted(.number)
+        case .bytes(let bytes):
+            Int64(clamping: bytes).formatted(.byteCount(style: .file))
+        case .hours(let hours):
+            "\(hours.formatted(.number)) h"
+        case .celsius(let degrees):
+            Measurement(value: degrees, unit: UnitTemperature.celsius)
+                .formatted(
+                    .measurement(
+                        width: .abbreviated,
+                        usage: .asProvided,
+                        numberFormatStyle: .number.precision(.fractionLength(0))
+                    )
+                )
+        case .percentage(let percent):
+            percent.formatted(.percent)
+        }
+    }
+}
