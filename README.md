@@ -98,18 +98,6 @@ compiler extracts and fails on anything missing or left behind by a rename.
 
 See `.claude/skills/localized-strings/SKILL.md` before adding text.
 
-## Acknowledgements
-
-DriveStatus has **no third-party dependencies** — nothing linked, nothing vendored.
-It does rely on other people's work at runtime and for its understanding of the
-hardware, and [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) records all of it.
-
-The one worth knowing up front: the optional `smartctl` source runs
-[smartmontools](https://www.smartmontools.org) (**GPL-2.0-or-later**) as a separate
-process that the user installs themselves. Nothing from it is bundled, linked, or
-redistributed, so DriveStatus is not itself bound by the GPL — **but that would change
-if `smartctl` were ever shipped inside the `.app`.**
-
 ## Notes from building this
 
 A few things that cost time and are easy to hit again:

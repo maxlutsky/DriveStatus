@@ -39,36 +39,15 @@ extension NVMeSMARTDataSource {
     /// NVMe reports throughput in 512,000-byte units, per the specification.
     private static let dataUnitBytes: UInt64 = 512_000
 
-    // Byte sequences reproduced from Apple's NVMeSMARTLibExternal.h and
-    // IOCFPlugIn.h (APSL 2.0), which define them as C function-like macros that
-    // Swift cannot use. See ACKNOWLEDGEMENTS.md.
-    //
-    // Computed rather than stored: `CFUUID` is not `Sendable`, so a static
-    // constant would not compile under strict concurrency. The underlying
-    // constant UUIDs are cached by CoreFoundation, so this stays cheap.
-    private static var userClientTypeID: CFUUID {
-        CFUUIDGetConstantUUIDWithBytes(
-            nil,
-            0xAA, 0x0F, 0xA6, 0xF9, 0xC2, 0xD6, 0x45, 0x7F,
-            0xB1, 0x0B, 0x59, 0xA1, 0x32, 0x53, 0x29, 0x2F
-        )
-    }
+    // Read from the SDK through the C shim rather than restated here. Computed
+    // rather than stored because `CFUUID` is not `Sendable`, so a static
+    // constant would not compile under strict concurrency; CoreFoundation
+    // caches the underlying constants, so this stays cheap.
+    private static var userClientTypeID: CFUUID { CNVMeSMARTGetUserClientTypeID() }
 
-    private static var smartInterfaceID: CFUUID {
-        CFUUIDGetConstantUUIDWithBytes(
-            nil,
-            0xCC, 0xD1, 0xDB, 0x19, 0xFD, 0x9A, 0x4D, 0xAF,
-            0xBF, 0x95, 0x12, 0x45, 0x4B, 0x23, 0x0A, 0xB6
-        )
-    }
+    private static var smartInterfaceID: CFUUID { CNVMeSMARTGetInterfaceID() }
 
-    private static var plugInInterfaceID: CFUUID {
-        CFUUIDGetConstantUUIDWithBytes(
-            nil,
-            0xC2, 0x44, 0xE8, 0x58, 0x10, 0x9C, 0x11, 0xD4,
-            0x91, 0xD4, 0x00, 0x50, 0xE4, 0xC6, 0x42, 0x6F
-        )
-    }
+    private static var plugInInterfaceID: CFUUID { CNVMeSMARTGetCFPlugInInterfaceID() }
 
     /// Blocking IOKit work, always called from a detached task.
     private static func scan() throws -> [DriveHealth] {
