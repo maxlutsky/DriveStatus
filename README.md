@@ -85,6 +85,20 @@ xcodebuild test -project DriveStatus.xcodeproj -scheme DriveStatus -destination 
 python3 Scripts/verify-strings.py
 ```
 
+### Packaging a release
+
+```sh
+./Scripts/make-dmg.sh          # builds Release and writes dist/DriveStatus-<version>.dmg
+```
+
+The resulting image is **not notarised**, and Gatekeeper rejects it on any Mac
+other than the one that built it — the message it shows ("damaged and can't be
+opened") does not mention signing, which sends most people looking for the wrong
+problem. Distributing it properly needs a *Developer ID Application* certificate
+rather than the *Apple Development* one automatic signing picks, followed by
+`xcrun notarytool submit` and `xcrun stapler staple`. The script prints the exact
+commands.
+
 Tests use **Swift Testing** (`@Test`, `#expect`). The live-hardware suite runs against
 whatever drive is in the machine and skips itself when a source is unavailable, so it
 stays green on a Mac without NVMe or without smartmontools.

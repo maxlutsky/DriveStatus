@@ -34,3 +34,6 @@ xcuserdata/
 # Machine-local overrides stay out: they hold per-developer permissions and
 # paths that mean nothing on anyone else's machine.
 .claude/settings.local.json
+
+# Release artefacts
+dist/
