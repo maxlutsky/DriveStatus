@@ -38,6 +38,12 @@ extension SMARTCTLDataSource {
     /// tried; the normalized value counts down from 100.
     private static let ataEnduranceAttributeIDs = [231, 202, 177, 233, 173]
 
+    /// Attribute IDs are not unique across vendors, so the reported name has to
+    /// agree before a value is believed. Attribute 231 is `SSD_Life_Left` on
+    /// some controllers and `Temperature_Celsius` on others, and 173 is
+    /// `Wear_Leveling_Count` on some but `Average_Block-Erase_Count` on others.
+    private static let ataEnduranceNameFragments = ["life", "wear"]
+
     private static var executable: URL? {
         CommandRunner.locate([
             "/opt/homebrew/sbin/smartctl",
@@ -84,14 +90,15 @@ extension SMARTCTLDataSource {
     }
 
     private static func makeHealth(from output: DeviceOutput, deviceName: String) -> DriveHealth {
+        let connection = connection(from: output.device)
         let identity = DriveIdentity(
             modelName: output.modelName ?? deviceName,
             serialNumber: output.serialNumber,
             firmwareRevision: output.firmwareVersion,
             bsdName: bsdName(from: output.device?.name ?? deviceName),
             capacityBytes: output.userCapacity?.bytes,
-            connection: DriveConnection(rawDescription: output.device?.protocol ?? output.device?.type ?? ""),
-            isInternal: true
+            connection: connection,
+            isInternal: connection != .usb && connection != .thunderbolt
         )
 
         if let log = output.nvmeSmartHealthInformationLog {
@@ -157,14 +164,30 @@ extension SMARTCTLDataSource {
         )
     }
 
-    private static func makeATAHealth(identity: DriveIdentity, output: DeviceOutput) -> DriveHealth {
-        let attributes = output.ataSmartAttributes?.table ?? []
-        let enduranceAttribute = ataEnduranceAttributeIDs
-            .lazy
-            .compactMap { id in attributes.first { $0.id == id } }
-            .first
+    /// Reads remaining endurance from ATA SMART attributes.
+    ///
+    /// Returns `nil` rather than guessing: this is the fallback path for every
+    /// non-NVMe device, including mechanical disks, and a wrong answer here
+    /// becomes the app's headline number.
+    private static func ataLifetime(from output: DeviceOutput) -> DriveLifetime? {
+        // A non-zero rotation rate is a spinning disk. It has no rated write
+        // endurance, so any attribute that looks like one is a coincidence.
+        guard (output.rotationRate ?? 0) == 0 else { return nil }
 
-        let lifetime = enduranceAttribute?.value.map { DriveLifetime(remainingPercentage: $0) }
+        let attributes = output.ataSmartAttributes?.table ?? []
+        for id in ataEnduranceAttributeIDs {
+            guard let attribute = attributes.first(where: { $0.id == id }),
+                  let name = attribute.name?.lowercased(),
+                  ataEnduranceNameFragments.contains(where: name.contains),
+                  let normalized = attribute.value
+            else { continue }
+            return DriveLifetime(remainingPercentage: normalized)
+        }
+        return nil
+    }
+
+    private static func makeATAHealth(identity: DriveIdentity, output: DeviceOutput) -> DriveHealth {
+        let lifetime = ataLifetime(from: output)
 
         var status = DriveHealthStatus.evaluate(lifetime: lifetime)
         if output.smartStatus?.passed == false { status = .critical }
@@ -187,6 +210,18 @@ extension SMARTCTLDataSource {
             metrics: metrics,
             providedBy: .smartctl
         )
+    }
+
+    /// Works out which bus a drive is attached through.
+    ///
+    /// `smartctl` reports `protocol` as the drive's own command set — `ATA` or
+    /// `NVMe` even when it sits behind a USB bridge — so only `type`, which
+    /// names the bridge driver such as `usbjmicron`, distinguishes an external
+    /// disk from an internal one.
+    private static func connection(from device: DeviceOutput.DeviceInfo?) -> DriveConnection {
+        let type = device?.type?.lowercased() ?? ""
+        if type.contains("usb") { return .usb }
+        return DriveConnection(rawDescription: device?.protocol ?? type)
     }
 
     /// Extracts `disk0` from a path like `/dev/disk0`. On macOS `smartctl`
@@ -256,6 +291,10 @@ extension SMARTCTLDataSource {
         let modelName: String?
         let serialNumber: String?
         let firmwareVersion: String?
+
+        /// Zero for solid-state media, otherwise the platter speed in RPM.
+        let rotationRate: Int?
+
         let device: DeviceInfo?
         let userCapacity: Capacity?
         let smartStatus: SmartStatus?

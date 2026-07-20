@@ -54,8 +54,11 @@ public struct DriveLifetime: Sendable, Hashable {
         availableSparePercentage: Int? = nil,
         availableSpareThresholdPercentage: Int? = nil
     ) {
+        // Clamped before the subtraction, not after: a garbage reading of
+        // `Int.min` would trap on `100 - percentageUsed`.
+        let used = min(max(percentageUsed, 0), 100)
         self.init(
-            remainingPercentage: 100 - percentageUsed,
+            remainingPercentage: 100 - used,
             availableSparePercentage: availableSparePercentage,
             availableSpareThresholdPercentage: availableSpareThresholdPercentage
         )

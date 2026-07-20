@@ -125,11 +125,18 @@ extension NVMeSMARTDataSource {
             mediaErrors: mediaErrors
         )
 
-        // The NVMe composite temperature is reported in Kelvin.
-        let celsius = Double(smart.TEMPERATURE) - 273.15
+        var metrics: [DriveMetric] = []
 
-        let metrics: [DriveMetric] = [
-            DriveMetric(kind: .temperature, value: .celsius(celsius)),
+        // The NVMe composite temperature is reported in Kelvin. Zero means the
+        // controller has no reading rather than absolute zero, so converting it
+        // would display -273 °C.
+        if smart.TEMPERATURE > 0 {
+            metrics.append(
+                DriveMetric(kind: .temperature, value: .celsius(Double(smart.TEMPERATURE) - 273.15))
+            )
+        }
+
+        metrics += [
             DriveMetric(kind: .powerOnHours, value: .hours(smart.POWER_ON_HOURS.0)),
             DriveMetric(kind: .powerCycles, value: .count(smart.POWER_CYCLES.0)),
             DriveMetric(kind: .dataWritten, value: .bytes(smart.DATA_UNITS_WRITTEN.0 &* dataUnitBytes)),

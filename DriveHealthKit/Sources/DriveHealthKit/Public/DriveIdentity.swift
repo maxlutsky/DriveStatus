@@ -23,9 +23,15 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
 
     /// Creates a drive identity.
     ///
-    /// The ``id`` is derived from the first stable value available — serial
-    /// number, then BSD name, then model — so that a drive keeps the same
-    /// identity across rescans and across data sources.
+    /// Every field is trimmed, and anything left empty becomes `nil`, so that a
+    /// drive reporting a blank serial does not end up sharing an identity with
+    /// every other drive that does the same.
+    ///
+    /// The ``id`` is the first of serial number, BSD name, or model that
+    /// survives that normalization. A drive that reports a serial keeps the same
+    /// identity across rescans and across data sources; one that does not falls
+    /// back to a BSD name, which the system may reassign across reboots and
+    /// reconnections.
     ///
     /// - Parameters:
     ///   - modelName: Marketing or controller model string, such as `APPLE SSD AP0512R`.
@@ -44,14 +50,21 @@ public struct DriveIdentity: Sendable, Hashable, Identifiable {
         connection: DriveConnection = .unknown,
         isInternal: Bool = true
     ) {
-        self.modelName = modelName
-        self.serialNumber = serialNumber
-        self.firmwareRevision = firmwareRevision
-        self.bsdName = bsdName
+        func normalized(_ value: String?) -> String? {
+            guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !trimmed.isEmpty
+            else { return nil }
+            return trimmed
+        }
+
+        self.modelName = normalized(modelName) ?? modelName
+        self.serialNumber = normalized(serialNumber)
+        self.firmwareRevision = normalized(firmwareRevision)
+        self.bsdName = normalized(bsdName)
         self.capacityBytes = capacityBytes
         self.connection = connection
         self.isInternal = isInternal
-        self.id = serialNumber ?? bsdName ?? modelName
+        self.id = self.serialNumber ?? self.bsdName ?? self.modelName
     }
 
     /// Capacity rendered for display, such as `500 GB`, or `nil` when the
