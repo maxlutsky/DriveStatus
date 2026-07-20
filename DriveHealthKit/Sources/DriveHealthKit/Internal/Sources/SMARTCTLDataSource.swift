@@ -36,6 +36,8 @@ extension SMARTCTLDataSource {
     /// Normalized ATA attributes that encode remaining endurance, most
     /// trustworthy first. Vendors disagree on which they populate, so all are
     /// tried; the normalized value counts down from 100.
+    ///
+    /// The meaning of these IDs is documented by smartmontools' `drivedb.h`.
     private static let ataEnduranceAttributeIDs = [231, 202, 177, 233, 173]
 
     private static var executable: URL? {

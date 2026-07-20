@@ -39,6 +39,10 @@ extension NVMeSMARTDataSource {
     /// NVMe reports throughput in 512,000-byte units, per the specification.
     private static let dataUnitBytes: UInt64 = 512_000
 
+    // Byte sequences reproduced from Apple's NVMeSMARTLibExternal.h and
+    // IOCFPlugIn.h (APSL 2.0), which define them as C function-like macros that
+    // Swift cannot use. See ACKNOWLEDGEMENTS.md.
+    //
     // Computed rather than stored: `CFUUID` is not `Sendable`, so a static
     // constant would not compile under strict concurrency. The underlying
     // constant UUIDs are cached by CoreFoundation, so this stays cheap.
