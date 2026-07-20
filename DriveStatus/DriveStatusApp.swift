@@ -9,9 +9,27 @@ import SwiftUI
 
 @main
 struct DriveStatusApp: App {
+
+    @State private var appEnvironment = AppEnvironment()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(appEnvironment)
+        }
+        .defaultSize(width: 960, height: 640)
+        .commands {
+            CommandGroup(after: .toolbar) {
+                Button("Refresh") {
+                    Task { await appEnvironment.refresh() }
+                }
+                .keyboardShortcut("r", modifiers: .command)
+            }
+        }
+
+        Settings {
+            SourceSettingsView()
+                .environment(appEnvironment)
         }
     }
 }

@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		12821C439F2FB5C4610DFB1A /* DriveHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */; };
+		79644E2DBFC57B1B43A31A86 /* DriveHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7547AD1A79934A5980A5C1 /* DriveHealthKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		5030740A300E1D3C00EEF893 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -32,16 +37,22 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		503073FE300E1D3900EEF893 /* DriveStatus */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DriveStatus;
 			sourceTree = "<group>";
 		};
 		5030740C300E1D3C00EEF893 /* DriveStatusTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DriveStatusTests;
 			sourceTree = "<group>";
 		};
 		50307416300E1D3C00EEF893 /* DriveStatusUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DriveStatusUITests;
 			sourceTree = "<group>";
 		};
@@ -52,6 +63,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				79644E2DBFC57B1B43A31A86 /* DriveHealthKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,6 +71,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				12821C439F2FB5C4610DFB1A /* DriveHealthKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +125,7 @@
 			);
 			name = DriveStatus;
 			packageProductDependencies = (
+				6D7547AD1A79934A5980A5C1 /* DriveHealthKit */,
 			);
 			productName = DriveStatus;
 			productReference = 503073FC300E1D3900EEF893 /* DriveStatus.app */;
@@ -135,6 +149,7 @@
 			);
 			name = DriveStatusTests;
 			packageProductDependencies = (
+				2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */,
 			);
 			productName = DriveStatusTests;
 			productReference = 50307409300E1D3C00EEF893 /* DriveStatusTests.xctest */;
@@ -157,8 +172,6 @@
 				50307416300E1D3C00EEF893 /* DriveStatusUITests */,
 			);
 			name = DriveStatusUITests;
-			packageProductDependencies = (
-			);
 			productName = DriveStatusUITests;
 			productReference = 50307413300E1D3C00EEF893 /* DriveStatusUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -195,6 +208,9 @@
 			);
 			mainGroup = 503073F3300E1D3900EEF893;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A5BFB89F72A5B7F56C8F266 /* XCLocalSwiftPackageReference "DriveHealthKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 503073FD300E1D3900EEF893 /* Products */;
 			projectDirPath = "";
@@ -398,7 +414,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 857835U8SZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -417,7 +433,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -430,7 +446,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 857835U8SZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -449,7 +465,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -469,7 +485,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DriveStatus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DriveStatus";
 			};
 			name = Debug;
@@ -490,7 +506,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DriveStatus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DriveStatus";
 			};
 			name = Release;
@@ -509,7 +525,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_TARGET_NAME = DriveStatus;
 			};
 			name = Debug;
@@ -528,7 +544,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_TARGET_NAME = DriveStatus;
 			};
 			name = Release;
@@ -573,6 +589,24 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A5BFB89F72A5B7F56C8F266 /* XCLocalSwiftPackageReference "DriveHealthKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DriveHealthKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DriveHealthKit;
+		};
+		6D7547AD1A79934A5980A5C1 /* DriveHealthKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DriveHealthKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 503073F4300E1D3900EEF893 /* Project object */;
 }
