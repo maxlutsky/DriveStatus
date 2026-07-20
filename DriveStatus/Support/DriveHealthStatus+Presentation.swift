@@ -31,7 +31,10 @@ extension DriveHealthStatus {
     }
 
     /// Short sentence explaining what this status means for the drive.
-    var explanation: String {
+    ///
+    /// A `LocalizedStringResource` rather than a `String` so the text stays in
+    /// the String Catalog and resolves at the point of display.
+    var explanation: LocalizedStringResource {
         switch self {
         case .healthy:
             "This drive is wearing normally and reports no errors."

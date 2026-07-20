@@ -50,7 +50,7 @@ struct DriveRowView: View {
         [
             drive.identity.formattedCapacity,
             drive.identity.connection.displayName,
-            drive.identity.isInternal ? "Internal" : "External"
+            DriveLocationText.of(drive.identity)
         ]
         .compactMap { $0 }
         .joined(separator: " · ")

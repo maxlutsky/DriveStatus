@@ -31,15 +31,24 @@ public struct DriveMetric: Sendable, Hashable, Identifiable {
         /// Label suitable for display in the interface.
         public var title: String {
             switch self {
-            case .temperature: "Temperature"
-            case .powerOnHours: "Power-On Time"
-            case .powerCycles: "Power Cycles"
-            case .unsafeShutdowns: "Unsafe Shutdowns"
-            case .dataRead: "Data Read"
-            case .dataWritten: "Data Written"
-            case .mediaErrors: "Media Errors"
-            case .errorLogEntries: "Error Log Entries"
-            case .availableSpare: "Available Spare"
+            case .temperature:
+                String(localized: "Temperature", bundle: .module, comment: "Drive metric name")
+            case .powerOnHours:
+                String(localized: "Power-On Time", bundle: .module, comment: "Drive metric name")
+            case .powerCycles:
+                String(localized: "Power Cycles", bundle: .module, comment: "Drive metric name")
+            case .unsafeShutdowns:
+                String(localized: "Unsafe Shutdowns", bundle: .module, comment: "Drive metric name")
+            case .dataRead:
+                String(localized: "Data Read", bundle: .module, comment: "Drive metric name")
+            case .dataWritten:
+                String(localized: "Data Written", bundle: .module, comment: "Drive metric name")
+            case .mediaErrors:
+                String(localized: "Media Errors", bundle: .module, comment: "Drive metric name")
+            case .errorLogEntries:
+                String(localized: "Error Log Entries", bundle: .module, comment: "Drive metric name")
+            case .availableSpare:
+                String(localized: "Available Spare", bundle: .module, comment: "Drive metric name")
             }
         }
 
@@ -107,7 +116,11 @@ public enum DriveMetricValue: Sendable, Hashable {
         case .bytes(let bytes):
             Int64(clamping: bytes).formatted(.byteCount(style: .file))
         case .hours(let hours):
-            "\(hours.formatted(.number)) h"
+            String(
+                localized: "\(hours.formatted(.number)) h",
+                bundle: .module,
+                comment: "A duration in hours, such as 3,781 h"
+            )
         case .celsius(let degrees):
             Measurement(value: degrees, unit: UnitTemperature.celsius)
                 .formatted(

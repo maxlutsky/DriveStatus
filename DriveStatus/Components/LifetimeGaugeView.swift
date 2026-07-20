@@ -61,8 +61,13 @@ struct LifetimeGaugeView: View {
     }
 
     private var accessibilityValue: String {
-        guard let lifetime else { return "Not reported" }
-        return "\(lifetime.remainingPercentage) percent remaining, \(status.displayName)"
+        guard let lifetime else {
+            return String(localized: "Not reported", comment: "Spoken when a drive reports no lifetime")
+        }
+        return String(
+            localized: "\(lifetime.remainingPercentage) percent remaining, \(status.displayName)",
+            comment: "Spoken lifetime value, such as 95 percent remaining, Healthy"
+        )
     }
 }
 

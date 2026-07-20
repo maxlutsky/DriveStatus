@@ -5,6 +5,8 @@
 //  Created by Max Lutsky.
 //
 
+import Foundation
+
 /// Overall condition of a drive, derived from its endurance and error counters.
 public enum DriveHealthStatus: String, Sendable, Hashable, CaseIterable {
     /// No health data could be read; the drive was only enumerated.
@@ -23,10 +25,14 @@ public enum DriveHealthStatus: String, Sendable, Hashable, CaseIterable {
     /// Name suitable for display in the interface.
     public var displayName: String {
         switch self {
-        case .unknown: "Unknown"
-        case .healthy: "Healthy"
-        case .warning: "Warning"
-        case .critical: "Critical"
+        case .unknown:
+            String(localized: "Unknown", bundle: .module, comment: "Drive health status")
+        case .healthy:
+            String(localized: "Healthy", bundle: .module, comment: "Drive health status")
+        case .warning:
+            String(localized: "Warning", bundle: .module, comment: "Drive health status")
+        case .critical:
+            String(localized: "Critical", bundle: .module, comment: "Drive health status")
         }
     }
 

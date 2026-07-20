@@ -1,0 +1,435 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ h" : {
+      "comment" : "A duration in hours, such as 3,781 h",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "comment" : "Data source name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Available Spare" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available Spare"
+          }
+        }
+      }
+    },
+    "Choose a different source in Settings." : {
+      "comment" : "Recovery advice",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a different source in Settings."
+          }
+        }
+      }
+    },
+    "Could not read drive health: %@" : {
+      "comment" : "Error shown when a source ran but produced nothing usable",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read drive health: %@"
+          }
+        }
+      }
+    },
+    "Critical" : {
+      "comment" : "Drive health status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critical"
+          }
+        }
+      }
+    },
+    "Data Read" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Read"
+          }
+        }
+      }
+    },
+    "Data Written" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Written"
+          }
+        }
+      }
+    },
+    "DriveStatus needs the App Sandbox disabled to read SMART data." : {
+      "comment" : "Recovery advice when the sandbox blocks the IOKit user client",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DriveStatus needs the App Sandbox disabled to read SMART data."
+          }
+        }
+      }
+    },
+    "DriveStatus was denied access to the drive." : {
+      "comment" : "Error shown when the system refuses drive access",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DriveStatus was denied access to the drive."
+          }
+        }
+      }
+    },
+    "Error Log Entries" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error Log Entries"
+          }
+        }
+      }
+    },
+    "Healthy" : {
+      "comment" : "Drive health status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Healthy"
+          }
+        }
+      }
+    },
+    "Install smartmontools with `brew install smartmontools`, or choose a different source in Settings." : {
+      "comment" : "Recovery advice when smartmontools is missing",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install smartmontools with `brew install smartmontools`, or choose a different source in Settings."
+          }
+        }
+      }
+    },
+    "IOKit NVMe SMART" : {
+      "comment" : "Data source name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IOKit NVMe SMART"
+          }
+        }
+      }
+    },
+    "IORegistry" : {
+      "comment" : "Data source name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IORegistry"
+          }
+        }
+      }
+    },
+    "Lists drives only. No lifetime data." : {
+      "comment" : "Data source description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists drives only. No lifetime data."
+          }
+        }
+      }
+    },
+    "Media Errors" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media Errors"
+          }
+        }
+      }
+    },
+    "No drive health source is available on this Mac." : {
+      "comment" : "Error shown when nothing can read drive health",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No drive health source is available on this Mac."
+          }
+        }
+      }
+    },
+    "NVMe" : {
+      "comment" : "Drive bus name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NVMe"
+          }
+        }
+      }
+    },
+    "Power Cycles" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power Cycles"
+          }
+        }
+      }
+    },
+    "Power-On Time" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power-On Time"
+          }
+        }
+      }
+    },
+    "Reads NVMe SMART logs directly. No privileges required." : {
+      "comment" : "Data source description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads NVMe SMART logs directly. No privileges required."
+          }
+        }
+      }
+    },
+    "Sample drives at various health levels." : {
+      "comment" : "Data source description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample drives at various health levels."
+          }
+        }
+      }
+    },
+    "SAS" : {
+      "comment" : "Drive bus name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SAS"
+          }
+        }
+      }
+    },
+    "SATA" : {
+      "comment" : "Drive bus name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SATA"
+          }
+        }
+      }
+    },
+    "Simulated" : {
+      "comment" : "Data source name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulated"
+          }
+        }
+      }
+    },
+    "smartctl" : {
+      "comment" : "Data source name, a command-line tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "smartctl"
+          }
+        }
+      }
+    },
+    "Temperature" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature"
+          }
+        }
+      }
+    },
+    "The %@ source is not available on this Mac." : {
+      "comment" : "Error shown when a chosen data source cannot run",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %@ source is not available on this Mac."
+          }
+        }
+      }
+    },
+    "Thunderbolt" : {
+      "comment" : "Drive bus name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thunderbolt"
+          }
+        }
+      }
+    },
+    "Try installing smartmontools, or switch to the Simulated source in Settings." : {
+      "comment" : "Recovery advice",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try installing smartmontools, or switch to the Simulated source in Settings."
+          }
+        }
+      }
+    },
+    "Try scanning again. If it keeps failing, switch sources in Settings." : {
+      "comment" : "Recovery advice",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try scanning again. If it keeps failing, switch sources in Settings."
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "comment" : "Drive health status, and drive bus name when unrecognised",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "Unsafe Shutdowns" : {
+      "comment" : "Drive metric name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsafe Shutdowns"
+          }
+        }
+      }
+    },
+    "USB" : {
+      "comment" : "Drive bus name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB"
+          }
+        }
+      }
+    },
+    "Use the best source available on this Mac." : {
+      "comment" : "Data source description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the best source available on this Mac."
+          }
+        }
+      }
+    },
+    "Uses smartmontools. Also covers SATA and USB drives." : {
+      "comment" : "Data source description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses smartmontools. Also covers SATA and USB drives."
+          }
+        }
+      }
+    },
+    "Virtual" : {
+      "comment" : "Drive bus name for disk images",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual"
+          }
+        }
+      }
+    },
+    "Warning" : {
+      "comment" : "Drive health status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,391 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld percent remaining, %@" : {
+      "comment" : "Spoken lifetime value, such as 95 percent remaining, Healthy",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld percent remaining, %@"
+          }
+        }
+      }
+    },
+    "—" : {
+      "comment" : "Placeholder shown in the lifetime gauge when a drive reports no endurance",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        }
+      }
+    },
+    "Cannot Read Drives" : {
+      "comment" : "Title shown when every data source failed",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot Read Drives"
+          }
+        }
+      }
+    },
+    "Capacity" : {
+      "comment" : "Drive specification label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacity"
+          }
+        }
+      }
+    },
+    "Choose a drive to see how much lifetime it has left." : {
+      "comment" : "Detail pane placeholder",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a drive to see how much lifetime it has left."
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "comment" : "Drive specification label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection"
+          }
+        }
+      }
+    },
+    "Data Source" : {
+      "comment" : "Settings section title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Source"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "comment" : "Section title above the secondary drive metrics",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        }
+      }
+    },
+    "Device" : {
+      "comment" : "Drive specification label for the BSD device name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device"
+          }
+        }
+      }
+    },
+    "Drive" : {
+      "comment" : "Section title above the drive specifications",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive"
+          }
+        }
+      }
+    },
+    "Drives" : {
+      "comment" : "Sidebar title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drives"
+          }
+        }
+      }
+    },
+    "External" : {
+      "comment" : "A drive attached to the Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External"
+          }
+        }
+      }
+    },
+    "Firmware" : {
+      "comment" : "Drive specification label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firmware"
+          }
+        }
+      }
+    },
+    "Internal" : {
+      "comment" : "A drive built into the Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internal"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "comment" : "Drive specification label for internal or external",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "No Drives Found" : {
+      "comment" : "Empty state title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Drives Found"
+          }
+        }
+      }
+    },
+    "No lifetime data" : {
+      "comment" : "Gauge caption when a drive reports no endurance",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No lifetime data"
+          }
+        }
+      }
+    },
+    "Not reported" : {
+      "comment" : "Spoken when a drive reports no lifetime",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not reported"
+          }
+        }
+      }
+    },
+    "Nothing was reported by the current data source." : {
+      "comment" : "Empty state description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was reported by the current data source."
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "comment" : "Toolbar and menu command to rescan drives",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Remaining lifetime" : {
+      "comment" : "Accessibility label for the lifetime gauge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remaining lifetime"
+          }
+        }
+      }
+    },
+    "Reported by %@" : {
+      "comment" : "Names the data source a reading came from",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reported by %@"
+          }
+        }
+      }
+    },
+    "remaining" : {
+      "comment" : "Gauge caption under the lifetime percentage",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "remaining"
+          }
+        }
+      }
+    },
+    "Scanning drives…" : {
+      "comment" : "Detail pane progress label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning drives…"
+          }
+        }
+      }
+    },
+    "Scanning…" : {
+      "comment" : "Sidebar progress label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning…"
+          }
+        }
+      }
+    },
+    "Select a Drive" : {
+      "comment" : "Detail pane placeholder title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a Drive"
+          }
+        }
+      }
+    },
+    "Serial Number" : {
+      "comment" : "Drive specification label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serial Number"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "Toolbar button opening the settings window",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Temporary debug control for comparing how each mechanism reads your drives." : {
+      "comment" : "Footer explaining the debug source picker",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporary debug control for comparing how each mechanism reads your drives."
+          }
+        }
+      }
+    },
+    "This drive does not report health data through the current source." : {
+      "comment" : "Explanation for the unknown status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive does not report health data through the current source."
+          }
+        }
+      }
+    },
+    "This drive has used its rated endurance or is reporting hardware faults. Replace it." : {
+      "comment" : "Explanation for the critical status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive has used its rated endurance or is reporting hardware faults. Replace it."
+          }
+        }
+      }
+    },
+    "This drive is running low on endurance or has logged errors. Keep a backup." : {
+      "comment" : "Explanation for the warning status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive is running low on endurance or has logged errors. Keep a backup."
+          }
+        }
+      }
+    },
+    "This drive is wearing normally and reports no errors." : {
+      "comment" : "Explanation for the healthy status",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive is wearing normally and reports no errors."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "comment" : "Button that retries a failed scan",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "comment" : "Tag on a data source that cannot run on this Mac",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

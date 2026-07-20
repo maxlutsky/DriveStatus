@@ -28,28 +28,64 @@ extension DriveHealthError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .noSourceAvailable:
-            "No drive health source is available on this Mac."
+            String(
+                localized: "No drive health source is available on this Mac.",
+                bundle: .module,
+                comment: "Error shown when nothing can read drive health"
+            )
         case .sourceUnavailable(let kind):
-            "The \(kind.displayName) source is not available on this Mac."
+            String(
+                localized: "The \(kind.displayName) source is not available on this Mac.",
+                bundle: .module,
+                comment: "Error shown when a chosen data source cannot run"
+            )
         case .accessDenied:
-            "DriveStatus was denied access to the drive."
+            String(
+                localized: "DriveStatus was denied access to the drive.",
+                bundle: .module,
+                comment: "Error shown when the system refuses drive access"
+            )
         case .readFailed(let reason):
-            "Could not read drive health: \(reason)"
+            String(
+                localized: "Could not read drive health: \(reason)",
+                bundle: .module,
+                comment: "Error shown when a source ran but produced nothing usable"
+            )
         }
     }
 
     public var recoverySuggestion: String? {
         switch self {
         case .noSourceAvailable:
-            "Try installing smartmontools, or switch to the Simulated source in Settings."
+            String(
+                localized: "Try installing smartmontools, or switch to the Simulated source in Settings.",
+                bundle: .module,
+                comment: "Recovery advice"
+            )
         case .sourceUnavailable(.smartctl):
-            "Install smartmontools with `brew install smartmontools`, or choose a different source in Settings."
+            String(
+                localized: "Install smartmontools with `brew install smartmontools`, or choose a different source in Settings.",
+                bundle: .module,
+                comment: "Recovery advice when smartmontools is missing"
+            )
         case .sourceUnavailable:
-            "Choose a different source in Settings."
+            String(
+                localized: "Choose a different source in Settings.",
+                bundle: .module,
+                comment: "Recovery advice"
+            )
         case .accessDenied:
-            "DriveStatus needs the App Sandbox disabled to read SMART data."
+            String(
+                localized: "DriveStatus needs the App Sandbox disabled to read SMART data.",
+                bundle: .module,
+                comment: "Recovery advice when the sandbox blocks the IOKit user client"
+            )
         case .readFailed:
-            "Try scanning again. If it keeps failing, switch sources in Settings."
+            String(
+                localized: "Try scanning again. If it keeps failing, switch sources in Settings.",
+                bundle: .module,
+                comment: "Recovery advice"
+            )
         }
     }
 }
