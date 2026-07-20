@@ -33,11 +33,14 @@ public enum DriveDataSourceKind: String, Sendable, Hashable, CaseIterable, Ident
 
     public var id: String { rawValue }
 
-    /// The concrete mechanisms, excluding ``automatic``, in the order
-    /// ``automatic`` tries them.
-    public static var concreteSources: [DriveDataSourceKind] {
-        [.nvmeSMART, .smartctl, .ioRegistry, .simulated]
-    }
+    /// Every mechanism that can be selected directly, excluding ``automatic``.
+    ///
+    /// Listed in the order they are offered in the interface. This is not the
+    /// order ``automatic`` falls back through — that sequence lives in the
+    /// service and deliberately omits ``simulated``.
+    public static let concreteSources: [DriveDataSourceKind] = [
+        .nvmeSMART, .smartctl, .ioRegistry, .simulated
+    ]
 
     /// Name suitable for display in the interface.
     public var displayName: String {
@@ -89,11 +92,5 @@ public enum DriveDataSourceKind: String, Sendable, Hashable, CaseIterable, Ident
                 comment: "Data source description"
             )
         }
-    }
-
-    /// Whether this source can report endurance, and therefore a lifetime
-    /// percentage, at all.
-    public var providesLifetimeData: Bool {
-        self != .ioRegistry
     }
 }

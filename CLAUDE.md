@@ -27,7 +27,8 @@ convention.
 
 Exactly these are `public`:
 
-- The domain models (`DriveHealth`, `DriveIdentity`, `DriveLifetime`, `DriveMetric`, `DriveHealthStatus`)
+- The domain models (`DriveHealth`, `DriveIdentity`, `DriveLifetime`, `DriveMetric`,
+  `DriveMetricValue`, `DriveHealthStatus`, `DriveConnection`, `DriveHealthError`)
 - The `DriveHealthProviding` protocol
 - `DriveHealthService`, the single entry point
 - `DriveDataSourceKind`, so the debug UI can name a source
@@ -67,8 +68,16 @@ development and is expected to be removed once one source proves sufficient.
   `.serialized` for the same reason. This was found by a flaky test, not by reading the docs.
 - On macOS, `smartctl --scan` returns IORegistry paths rather than `/dev/diskN`. Both work as arguments.
 - ATA/SATA has no normalized endurance field. Read attributes 231 (`SSD_Life_Left`), 202
-  (`Percent_Lifetime_Remain`), or 177 (`Wear_Leveling_Count`) and use the *normalized* value, which
-  counts down from 100.
+  (`Percent_Lifetime_Remain`), 177 (`Wear_Leveling_Count`), 233 or 173 and use the *normalized*
+  value, which counts down from 100. **Attribute IDs are not unique across vendors** — 231 is
+  `Temperature_Celsius` on Seagate, and 173 is `Average_Block-Erase_Count` on Micron — so the
+  reported attribute *name* must also look like endurance before the value is believed. Without
+  that gate a mechanical drive reports its temperature as a lifetime percentage. Spinning disks are
+  skipped outright via a non-zero `rotation_rate`.
+- **`smartctl` needs a timeout and a null stderr.** It can block indefinitely on a flaky USB bridge,
+  and an unread `Pipe` on stderr deadlocks the pair once the child fills the buffer (~64 KB, which
+  per-attribute warnings reach): the child blocks writing stderr while the parent blocks reading
+  stdout. `CommandRunner` uses `FileHandle.nullDevice` and signals by pid after a deadline.
 
 ## Conventions
 

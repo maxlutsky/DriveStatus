@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -82,6 +83,38 @@ def extracted_keys(root: pathlib.Path) -> dict[str, set[str]]:
     return keys
 
 
+def package_lookups_missing_module_bundle() -> list[str]:
+    """Find package strings looked up without `bundle: .module`.
+
+    A package lookup that omits the bundle resolves against the main bundle,
+    finds nothing, and falls back to the key. In English the result looks
+    correct, so the key-set comparison below cannot see it — the string is still
+    extracted under the same key either way. Only the call site reveals it.
+    """
+    offenders: list[str] = []
+    package_sources = REPO / "DriveHealthKit/Sources"
+
+    for path in package_sources.rglob("*.swift"):
+        text = path.read_text()
+        for match in re.finditer(r"String\(\s*localized:|LocalizedStringResource\(", text):
+            start = match.start()
+            # Walk to the matching close paren so the check covers the whole call.
+            depth = 0
+            index = text.index("(", start)
+            for position in range(index, len(text)):
+                if text[position] == "(":
+                    depth += 1
+                elif text[position] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+            call = text[start:position + 1]
+            if "bundle: .module" not in call:
+                line = text.count("\n", 0, start) + 1
+                offenders.append(f"{path.relative_to(REPO)}:{line}")
+    return offenders
+
+
 def main() -> int:
     if "--no-build" not in sys.argv:
         build()
@@ -105,6 +138,14 @@ def main() -> int:
             print(f"  STALE    {key!r} is in {catalog_path.name} but no longer used")
         if not missing and not stale:
             print("  ok")
+
+    offenders = package_lookups_missing_module_bundle()
+    print(f"\nDriveHealthKit bundle: .module — {len(offenders)} missing")
+    for offender in offenders:
+        failed = True
+        print(f"  MISSING  {offender} looks up a string without `bundle: .module`")
+    if not offenders:
+        print("  ok")
 
     if failed:
         print("\nString Catalogs are out of sync. Open the catalog in Xcode to sync, "

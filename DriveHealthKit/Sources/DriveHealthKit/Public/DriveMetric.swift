@@ -68,9 +68,15 @@ public struct DriveMetric: Sendable, Hashable, Identifiable {
         }
 
         /// Whether a non-zero reading of this kind indicates a problem.
+        ///
+        /// Error log entries are deliberately excluded: healthy drives routinely
+        /// log recoverable events, and
+        /// ``DriveHealthStatus/evaluate(lifetime:criticalWarning:mediaErrors:)``
+        /// does not consider them either. Highlighting them would contradict the
+        /// status shown beside them.
         public var isFaultCounter: Bool {
             switch self {
-            case .mediaErrors, .errorLogEntries: true
+            case .mediaErrors: true
             default: false
             }
         }
@@ -81,6 +87,11 @@ public struct DriveMetric: Sendable, Hashable, Identifiable {
 
     public var id: Kind { kind }
 
+    /// Creates a reading.
+    ///
+    /// - Parameters:
+    ///   - kind: What was measured.
+    ///   - value: The measurement, carrying its own unit.
     public init(kind: Kind, value: DriveMetricValue) {
         self.kind = kind
         self.value = value
