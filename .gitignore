@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# AI context files are tracked on purpose: CLAUDE.md and the skills in .claude/
+# are the project's working agreement, and a contributor who does not get them
+# does not get the conventions either.
+#
+# The user's global core.excludesFile ignores these by default, so each one is
+# un-ignored explicitly here. A directory has to be un-ignored before anything
+# inside it can be, because git will not descend into an excluded directory.
+!CLAUDE.md
+!**/CLAUDE.md
+!AGENTS.md
+!**/AGENTS.md
+!.mcp.json
+!.claude/
+!.claude/**
+!.agents/
+!.agents/**
+
+# Machine-local overrides stay out: they hold per-developer permissions and
+# paths that mean nothing on anyone else's machine.
+.claude/settings.local.json

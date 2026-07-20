@@ -6,15 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		12821C439F2FB5C4610DFB1A /* DriveHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */; };
+		79644E2DBFC57B1B43A31A86 /* DriveHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7547AD1A79934A5980A5C1 /* DriveHealthKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		5030740A300E1D3C00EEF893 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 503073F4300E1D3900EEF893 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 503073FB300E1D3900EEF893;
-			remoteInfo = DriveStatus;
-		};
-		50307414300E1D3C00EEF893 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 503073F4300E1D3900EEF893 /* Project object */;
 			proxyType = 1;
@@ -26,23 +24,21 @@
 /* Begin PBXFileReference section */
 		503073FC300E1D3900EEF893 /* DriveStatus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DriveStatus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		50307409300E1D3C00EEF893 /* DriveStatusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DriveStatusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		50307413300E1D3C00EEF893 /* DriveStatusUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DriveStatusUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		503073FE300E1D3900EEF893 /* DriveStatus */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DriveStatus;
 			sourceTree = "<group>";
 		};
 		5030740C300E1D3C00EEF893 /* DriveStatusTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DriveStatusTests;
-			sourceTree = "<group>";
-		};
-		50307416300E1D3C00EEF893 /* DriveStatusUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DriveStatusUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +48,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				79644E2DBFC57B1B43A31A86 /* DriveHealthKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,13 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50307410300E1D3C00EEF893 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				12821C439F2FB5C4610DFB1A /* DriveHealthKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -77,7 +68,6 @@
 			children = (
 				503073FE300E1D3900EEF893 /* DriveStatus */,
 				5030740C300E1D3C00EEF893 /* DriveStatusTests */,
-				50307416300E1D3C00EEF893 /* DriveStatusUITests */,
 				503073FD300E1D3900EEF893 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,7 +77,6 @@
 			children = (
 				503073FC300E1D3900EEF893 /* DriveStatus.app */,
 				50307409300E1D3C00EEF893 /* DriveStatusTests.xctest */,
-				50307413300E1D3C00EEF893 /* DriveStatusUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -112,6 +101,7 @@
 			);
 			name = DriveStatus;
 			packageProductDependencies = (
+				6D7547AD1A79934A5980A5C1 /* DriveHealthKit */,
 			);
 			productName = DriveStatus;
 			productReference = 503073FC300E1D3900EEF893 /* DriveStatus.app */;
@@ -135,33 +125,11 @@
 			);
 			name = DriveStatusTests;
 			packageProductDependencies = (
+				2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */,
 			);
 			productName = DriveStatusTests;
 			productReference = 50307409300E1D3C00EEF893 /* DriveStatusTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		50307412300E1D3C00EEF893 /* DriveStatusUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 50307423300E1D3C00EEF893 /* Build configuration list for PBXNativeTarget "DriveStatusUITests" */;
-			buildPhases = (
-				5030740F300E1D3C00EEF893 /* Sources */,
-				50307410300E1D3C00EEF893 /* Frameworks */,
-				50307411300E1D3C00EEF893 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				50307415300E1D3C00EEF893 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				50307416300E1D3C00EEF893 /* DriveStatusUITests */,
-			);
-			name = DriveStatusUITests;
-			packageProductDependencies = (
-			);
-			productName = DriveStatusUITests;
-			productReference = 50307413300E1D3C00EEF893 /* DriveStatusUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -180,10 +148,6 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = 503073FB300E1D3900EEF893;
 					};
-					50307412300E1D3C00EEF893 = {
-						CreatedOnToolsVersion = 26.3;
-						TestTargetID = 503073FB300E1D3900EEF893;
-					};
 				};
 			};
 			buildConfigurationList = 503073F7300E1D3900EEF893 /* Build configuration list for PBXProject "DriveStatus" */;
@@ -195,6 +159,9 @@
 			);
 			mainGroup = 503073F3300E1D3900EEF893;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A5BFB89F72A5B7F56C8F266 /* XCLocalSwiftPackageReference "DriveHealthKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 503073FD300E1D3900EEF893 /* Products */;
 			projectDirPath = "";
@@ -202,7 +169,6 @@
 			targets = (
 				503073FB300E1D3900EEF893 /* DriveStatus */,
 				50307408300E1D3C00EEF893 /* DriveStatusTests */,
-				50307412300E1D3C00EEF893 /* DriveStatusUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,13 +182,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		50307407300E1D3C00EEF893 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50307411300E1D3C00EEF893 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,13 +205,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		5030740F300E1D3C00EEF893 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,11 +212,6 @@
 			isa = PBXTargetDependency;
 			target = 503073FB300E1D3900EEF893 /* DriveStatus */;
 			targetProxy = 5030740A300E1D3C00EEF893 /* PBXContainerItemProxy */;
-		};
-		50307415300E1D3C00EEF893 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 503073FB300E1D3900EEF893 /* DriveStatus */;
-			targetProxy = 50307414300E1D3C00EEF893 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -398,7 +345,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 857835U8SZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -417,7 +364,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -430,7 +377,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 857835U8SZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -449,7 +396,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -469,7 +416,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DriveStatus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DriveStatus";
 			};
 			name = Debug;
@@ -490,46 +437,8 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DriveStatus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DriveStatus";
-			};
-			name = Release;
-		};
-		50307424300E1D3C00EEF893 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 857835U8SZ;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.maxlutsky.DriveStatusUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = DriveStatus;
-			};
-			name = Debug;
-		};
-		50307425300E1D3C00EEF893 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 857835U8SZ;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.maxlutsky.DriveStatusUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = DriveStatus;
 			};
 			name = Release;
 		};
@@ -563,16 +472,25 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		50307423300E1D3C00EEF893 /* Build configuration list for PBXNativeTarget "DriveStatusUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				50307424300E1D3C00EEF893 /* Debug */,
-				50307425300E1D3C00EEF893 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A5BFB89F72A5B7F56C8F266 /* XCLocalSwiftPackageReference "DriveHealthKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DriveHealthKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2AE2E997B0F231994E4B0DC3 /* DriveHealthKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DriveHealthKit;
+		};
+		6D7547AD1A79934A5980A5C1 /* DriveHealthKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DriveHealthKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 503073F4300E1D3900EEF893 /* Project object */;
 }
