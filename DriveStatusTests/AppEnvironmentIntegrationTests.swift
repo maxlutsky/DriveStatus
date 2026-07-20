@@ -14,8 +14,12 @@ import Testing
 ///
 /// The other app tests use a stub, so this is the only place that proves the
 /// whole chain — service, view model, router — is actually wired together.
+/// Serialized because each test builds its own service and scans real hardware.
+/// Two services mean two coalescing slots, so nothing stops them opening the
+/// exclusive NVMe user client at once — and `@MainActor` does not serialise them
+/// either, since the main actor is reentrant across the `await`.
 @MainActor
-@Suite("App environment integration")
+@Suite("App environment integration", .serialized)
 struct AppEnvironmentIntegrationTests {
 
     @Test("A refresh carries real drives through to the router's selection")

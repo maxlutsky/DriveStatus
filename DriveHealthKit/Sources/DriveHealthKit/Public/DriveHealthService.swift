@@ -17,14 +17,22 @@ public actor DriveHealthService: DriveHealthProviding {
 
     private let sources: [any DriveDataSource]
 
-    /// The scan currently in flight, if any.
+    /// A scan in flight, together with the source it was started for.
     ///
     /// The NVMe SMART user client is exclusive: a second open while one is held
-    /// fails outright rather than queueing. Actor isolation alone does not
-    /// prevent that, because an actor is reentrant and a second `scanDrives()`
-    /// can start while the first is suspended. Callers that arrive mid-scan
-    /// therefore share this task instead of starting their own.
-    private var activeScan: Task<[DriveHealth], any Error>?
+    /// fails outright rather than queueing. Actor isolation does not prevent
+    /// that on its own, because an actor is reentrant and a second
+    /// `scanDrives()` can begin while the first is suspended at an `await`.
+    /// Callers arriving mid-scan therefore share this task.
+    ///
+    /// The source is stored alongside it because sharing is only valid when
+    /// both callers want the same source — see ``scanDrives()``.
+    private var activeScan: ActiveScan?
+
+    private struct ActiveScan {
+        let kind: DriveDataSourceKind
+        let task: Task<[DriveHealth], any Error>
+    }
 
     /// The order ``DriveDataSourceKind/automatic`` tries mechanisms in.
     ///
@@ -37,13 +45,22 @@ public actor DriveHealthService: DriveHealthProviding {
     /// - Parameter source: The mechanism to start with. Defaults to
     ///   ``DriveDataSourceKind/automatic``, which picks the best available.
     public init(source: DriveDataSourceKind = .automatic) {
+        self.init(
+            source: source,
+            sources: [
+                NVMeSMARTDataSource(),
+                SMARTCTLDataSource(),
+                IORegistryDataSource(),
+                SimulatedDataSource()
+            ]
+        )
+    }
+
+    /// Creates a service over an explicit set of mechanisms, for tests that need
+    /// to observe how often a source is actually read.
+    init(source: DriveDataSourceKind, sources: [any DriveDataSource]) {
         self.selectedSource = source
-        self.sources = [
-            NVMeSMARTDataSource(),
-            SMARTCTLDataSource(),
-            IORegistryDataSource(),
-            SimulatedDataSource()
-        ]
+        self.sources = sources
     }
 
     public func selectSource(_ kind: DriveDataSourceKind) {
@@ -61,15 +78,32 @@ public actor DriveHealthService: DriveHealthProviding {
     }
 
     public func scanDrives() async throws -> [DriveHealth] {
-        if let activeScan {
-            return try await activeScan.value
+        let kind = selectedSource
+
+        if let active = activeScan {
+            // Sharing is only correct when the in-flight scan is reading the
+            // source the caller wants. Joining across a source change would
+            // hand back the previous source's drives while the interface says
+            // otherwise, which is precisely what the source picker exists to
+            // make visible.
+            if active.kind == kind {
+                return try await active.task.value
+            }
+            // Different source: let the running scan finish so it releases the
+            // exclusive user client before opening another.
+            _ = try? await active.task.value
         }
 
-        let scan = Task { [sources, selectedSource] in
-            try await Self.performScan(using: sources, selecting: selectedSource)
+        let scan = Task { [sources] in
+            try await Self.performScan(using: sources, selecting: kind)
         }
-        activeScan = scan
-        defer { activeScan = nil }
+        activeScan = ActiveScan(kind: kind, task: scan)
+
+        defer {
+            // Only retract our own scan; a later caller may already have
+            // replaced it with one of their own.
+            if activeScan?.task == scan { activeScan = nil }
+        }
         return try await scan.value
     }
 
@@ -103,7 +137,8 @@ public actor DriveHealthService: DriveHealthProviding {
     }
 
     /// Orders drives so the ones needing attention appear first: worst status,
-    /// then least endurance left, then alphabetically for a stable result.
+    /// then least endurance left, then by name and identifier so that repeated
+    /// scans of unchanged hardware produce the same order.
     private static func sortedWorstFirst(_ drives: [DriveHealth]) -> [DriveHealth] {
         drives.sorted { lhs, rhs in
             if lhs.status.severity != rhs.status.severity {
@@ -114,7 +149,13 @@ public actor DriveHealthService: DriveHealthProviding {
             if leftRemaining != rightRemaining {
                 return leftRemaining < rightRemaining
             }
-            return lhs.identity.modelName.localizedCaseInsensitiveCompare(rhs.identity.modelName) == .orderedAscending
+            let byName = lhs.identity.modelName.localizedCaseInsensitiveCompare(rhs.identity.modelName)
+            if byName != .orderedSame {
+                return byName == .orderedAscending
+            }
+            // `sorted(by:)` is not a stable sort, so identical-looking drives
+            // need a total order or they can swap places between scans.
+            return lhs.identity.id < rhs.identity.id
         }
     }
 }

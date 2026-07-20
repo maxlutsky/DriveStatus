@@ -45,24 +45,27 @@ struct LiveHardwareTests {
     @Test("The NVMe source reads a plausible SMART log")
     func nvmeSourceReadsPlausibleValues() async throws {
         let source = NVMeSMARTDataSource()
-        try await withKnownIssue("No NVMe SMART capable drive on this machine.", isIntermittent: true) {
-            guard await source.isAvailable() else {
-                throw DriveHealthError.sourceUnavailable(.nvmeSMART)
-            }
 
-            let drives = try await source.loadDrives()
-            #expect(!drives.isEmpty)
+        // Skipped only when the machine genuinely has no NVMe SMART drive.
+        // Previously this ran inside `withKnownIssue(isIntermittent: true)`,
+        // which also swallowed real failures on machines that do have one —
+        // meaning the only test of the preferred production source could never
+        // fail.
+        guard await source.isAvailable() else { return }
 
-            for drive in drives {
-                let lifetime = try #require(drive.lifetime)
-                #expect((0...100).contains(lifetime.remainingPercentage))
-                #expect(drive.identity.modelName.isEmpty == false)
+        let drives = try await source.loadDrives()
+        #expect(!drives.isEmpty)
 
-                // A drive reporting a temperature outside this range means the
-                // Kelvin conversion is wrong, not that the hardware is on fire.
-                if case .celsius(let degrees)? = drive.metric(.temperature)?.value {
-                    #expect((-40...120).contains(degrees))
-                }
+        for drive in drives {
+            let lifetime = try #require(drive.lifetime)
+            #expect((0...100).contains(lifetime.remainingPercentage))
+            #expect(drive.identity.modelName.isEmpty == false)
+            #expect(drive.identity.id.isEmpty == false)
+
+            // A drive reporting a temperature outside this range means the
+            // Kelvin conversion is wrong, not that the hardware is on fire.
+            if case .celsius(let degrees)? = drive.metric(.temperature)?.value {
+                #expect((-40...120).contains(degrees))
             }
         }
     }
@@ -77,14 +80,20 @@ struct LiveHardwareTests {
         let nvmeDrives = try await nvme.loadDrives()
         let smartctlDrives = try await smartctl.loadDrives()
 
+        var comparisons = 0
         for nvmeDrive in nvmeDrives {
             guard let match = smartctlDrives.first(
                 where: { $0.identity.serialNumber == nvmeDrive.identity.serialNumber }
             ) else { continue }
 
+            comparisons += 1
             #expect(nvmeDrive.lifetime?.remainingPercentage == match.lifetime?.remainingPercentage)
             #expect(nvmeDrive.identity.modelName == match.identity.modelName)
         }
+
+        // Without this the test passes while asserting nothing, which is what
+        // happens if the two sources ever stop agreeing on serial numbers.
+        #expect(comparisons > 0, "Both sources reported drives but none matched by serial number.")
     }
 
     @Test("Automatic selection produces at least one drive on real hardware")
