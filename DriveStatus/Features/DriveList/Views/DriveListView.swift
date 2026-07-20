@@ -23,6 +23,13 @@ struct DriveListView: View {
                     .tag(drive.id)
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            // Only when drives are present: with an empty list the detail pane
+            // already shows the failure in full, and two copies would be noise.
+            if let failure = viewModel.failure, !viewModel.drives.isEmpty {
+                ScanFailureBanner(message: failure.message, recovery: failure.recovery)
+            }
+        }
         .overlay {
             if viewModel.isEmpty {
                 ContentUnavailableView(

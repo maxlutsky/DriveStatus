@@ -24,6 +24,7 @@ struct DriveStatusApp: App {
                     Task { await appEnvironment.refresh() }
                 }
                 .keyboardShortcut("r", modifiers: .command)
+                .disabled(appEnvironment.driveList.isScanning)
             }
         }
 
