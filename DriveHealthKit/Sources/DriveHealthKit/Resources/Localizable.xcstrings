@@ -354,7 +354,7 @@
       }
     },
     "Unknown" : {
-      "comment" : "Drive health status, and drive bus name when unrecognised",
+      "comment" : "Drive bus name when unrecognised\nDrive health status",
       "localizations" : {
         "en" : {
           "stringUnit" : {
